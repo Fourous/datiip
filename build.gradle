@@ -1,0 +1,132 @@
+/**************************************************************************************************
+ * Copyright DATIIP. All rights reserved.
+ **************************************************************************************************/
+
+buildscript {
+    apply from: "$rootDir/dependencies.gradle"
+
+    repositories {
+        mavenCentral()
+        gradlePluginPortal()
+    }
+
+    dependencies {
+        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:${versions.kotlinVersion}")
+        classpath("org.jetbrains.kotlin:kotlin-allopen:${versions.kotlinVersion}")
+        classpath("org.jetbrains.kotlin:kotlin-noarg:${versions.kotlinVersion}")
+        classpath("org.jetbrains.dokka:dokka-gradle-plugin:${versions.dokkaVersion}")
+        classpath("com.github.jengelman.gradle.plugins:shadow:${versions.shadowVersion}")
+    }
+}
+
+
+
+allprojects {
+    group 'com.datiip.rt'
+    version '1.0.0'
+
+    apply plugin: 'idea'
+    apply plugin: 'groovy'
+
+    repositories {
+        flatDir {
+            dirs "$rootDir/libs/flink", "$rootDir/libs/netty", "$rootDir/libs/jersey"
+        }
+        mavenCentral()
+        maven { url "https://repo.zeroc.com/nexus/content/repositories/releases/" }
+    }
+}
+
+subprojects {
+    apply plugin: 'java'
+    apply plugin: 'kotlin'
+    apply plugin: 'maven'
+    apply plugin: 'org.jetbrains.dokka'
+    apply from: "$projectDir/dependencies.gradle"
+
+    task javadocJar(type: Jar, dependsOn: dokka) {
+        classifier = 'javadoc'
+        from 'build/docs/javadoc'
+    }
+
+    task sourcesJar(type: Jar) {
+        classifier = 'sources'
+        from sourceSets.main.allSource
+    }
+
+    compileJava {
+        options.encoding = "UTF-8"
+    }
+
+    compileKotlin {
+        kotlinOptions.jvmTarget = '1.8'
+        kotlinOptions.noStdlib = true
+        kotlinOptions.noReflect = true
+        kotlinOptions.languageVersion = '1.3'
+    }
+
+    compileTestKotlin {
+        kotlinOptions.jvmTarget = '1.8'
+        kotlinOptions.noStdlib = true
+        kotlinOptions.noReflect = true
+        kotlinOptions.languageVersion = '1.3'
+    }
+
+    clean.doLast {
+        file('out').deleteDir()
+    }
+
+    dokka {
+        outputFormat = 'javadoc'
+        outputDirectory = "build/docs/javadoc"
+        jdkVersion = 8
+        noStdlibLink = false
+        cacheRoot = "$rootDir/dokka-cache"
+    }
+
+    artifacts {
+        archives jar
+        //archives javadocJar
+        //archives sourcesJar
+    }
+
+    uploadArchives {
+        repositories {
+            mavenDeployer {
+                pom.packaging = 'jar'
+                pom.version ="${project.version}"
+                pom.artifactId ="${project.name}"
+                pom.groupId ="${project.group}"
+            }
+        }
+    }
+}
+
+uploadArchives.enabled = false
+
+tasks.create(name: 'releaseTar', dependsOn: configurations.archives.artifacts, type: Tar){
+    into "datiipRT"
+    compression = Compression.GZIP
+    //archivesBaseName = "datiipRT-${archiveVersion}"
+
+    from("$rootDir/conf") { into 'conf' }
+    from("$rootDir/bin") { into 'bin' }
+
+    from(project(':datiip-rt-controller').configurations.runtime) { into('controller/libs') }
+    from(project(':datiip-rt-model').configurations.runtime) { into('controller/libs') }
+    from(project(':datiip-rt-common').configurations.runtime) { into('flink-runtime/libs') }
+    from(project(':datiip-rt-functor').configurations.runtime) { into('flink-runtime/libs') }
+    from(project(':datiip-rt-service').configurations.runtime) { into('controller/libs') }
+
+    from(project(':datiip-rt-controller').jar) { into('controller/libs') }
+    from(project(':datiip-rt-model').jar) { into('controller/libs') }
+    from(project(':datiip-rt-common').jar) { into('flink-runtime/libs') }
+    from(project(':datiip-rt-functor').jar) { into('flink-runtime/libs') }
+    from(project(':datiip-rt-service').jar) { into('controller/libs') }
+
+    duplicatesStrategy 'exclude'
+}
+
+/**************************************************************************************************/
+
+/**************************************************************************************************/

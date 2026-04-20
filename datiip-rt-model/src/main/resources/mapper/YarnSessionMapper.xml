@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org/DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.datiip.rt.mapper.YarnSessionMapper">
+
+    <sql id="insert">
+        ID,
+        MODEL_ID,
+        APPLICATION_ID,
+        CONTAINER_NUM,
+        JM,
+        TM,
+        SLOT,
+        QUEUE,
+        APP_NAME,
+        ADRESS,
+        JM_PORT,
+        REST_PORT,
+        CREATE_TIME,
+        CREATE_USER
+    </sql>
+
+    <sql id="select">
+        MODEL_ID,
+        APPLICATION_ID,
+        CONTAINER_NUM,
+        JM,
+        TM,
+        SLOT,
+        QUEUE,
+        APP_NAME,
+        ADRESS,
+        JM_PORT,
+        REST_PORT,
+        CREATE_TIME,
+        UPDATE_TIME,
+        CREATE_USER,
+        START_USER,
+        STOP_USER
+    </sql>
+
+    <resultMap id="base" type="com.datiip.rt.entity.YarnSessionEntity">
+        <id column="ID" property="id" javaType="java.lang.String"/>
+        <result column="MODEL_ID" property="modelID" javaType="java.lang.String"/>
+        <result column="APPLICATION_ID" property="applicationId" javaType="java.lang.String"/>
+        <result column="JM" property="jm" javaType="java.lang.Integer"/>
+        <result column="TM" property="tm" javaType="java.lang.Integer"/>
+        <result column="CONTAINER_NUM" property="containerNum" javaType="java.lang.Integer"/>
+        <result column="SLOT" property="slot" javaType="java.lang.Integer"/>
+        <result column="QUEUE" property="queue" javaType="java.lang.String"/>
+        <result column="APP_NAME" property="appName" javaType="java.lang.String"/>
+        <result column="ADRESS" property="adress" javaType="java.lang.String"/>
+        <result column="JM_PORT" property="jmPort" javaType="java.lang.String"/>
+        <result column="REST_PORT" property="restPort" javaType="java.lang.String"/>
+        <result column="CREATE_TIME" property="createTime" javaType="java.util.Date"/>
+        <result column="UPDATE_TIME" property="updateTime" javaType="java.util.Date"/>
+        <result column="CREATE_USER" property="createUser" javaType="java.lang.String"/>
+        <result column="START_USER" property="startUser" javaType="java.lang.String"/>
+        <result column="STOP_USER" property="stopUser" javaType="java.lang.String"/>
+    </resultMap>
+
+    <insert id="insert" parameterType="com.datiip.rt.entity.YarnSessionEntity">
+        INSERT INTO TB_YARN_SESSION_INFO(
+        <include refid="insert"/>
+        ) VALUES (
+        #{id},
+        #{modelID},
+        #{applicationId},
+        #{containerNum},
+        #{jm},
+        #{tm},
+        #{slot},
+        #{queue},
+        #{appName},
+        #{adress},
+        #{jmPort},
+        #{restPort},
+        #{createTime},
+        #{createUser}
+        )
+    </insert>
+
+    <insert id="insertOrUpdate" parameterType="com.datiip.rt.entity.YarnSessionEntity">
+        <selectKey keyProperty="count" resultType="java.lang.Integer" order="BEFORE">
+            SELECT COUNT(*) FROM TB_YARN_SESSION_INFO WHERE MODEL_ID = #{modelID}
+        </selectKey>
+        <if test="count == 0">
+            INSERT INTO TB_YARN_SESSION_INFO(
+            <include refid="insert"/>
+            ) VALUES (
+            #{id},
+            #{modelID},
+            #{applicationId},
+            #{containerNum},
+            #{jm},
+            #{tm},
+            #{slot},
+            #{queue},
+            #{appName},
+            #{adress},
+            #{jmPort},
+            #{restPort},
+            #{createTime},
+            #{createUser}
+            )
+        </if>
+        <if test="count > 0">
+            UPDATE TB_YARN_SESSION_INFO SET
+            <if test="applicationId != null">
+                APPLICATION_ID = #{applicationId},
+            </if>
+            <if test="jm != null">
+                JM = #{jm},
+            </if>
+            <if test="tm != null">
+                TM = #{tm},
+            </if>
+            <if test="containerNum != null">
+                CONTAINER_NUM = #{containerNum},
+            </if>
+            <if test="slot != null">
+                SLOT = #{slot},
+            </if>
+            <if test="queue != null">
+                QUEUE = #{queue},
+            </if>
+            <if test="appName != null">
+                APP_NAME = #{appName},
+            </if>
+            <if test="adress != null">
+                ADRESS = #{adress},
+            </if>
+            <if test="jmPort != null">
+                JM_PORT = #{jmPort},
+            </if>
+            <if test="restPort != null">
+                REST_PORT = #{restPort},
+            </if>
+            <if test="createUser != null">
+                CREATE_USER = #{createUser},
+            </if>
+            <if test="updateTime != null">
+                UPDATE_TIME = #{updateTime}
+            </if>
+            <if test="updateTime == null">
+                UPDATE_TIME = (SELECT SYSDATE FROM dual)
+            </if>
+            WHERE MODEL_ID = #{modelID}
+        </if>
+    </insert>
+
+    <select id="getAll" resultMap="base">
+        SELECT <include refid="select"/> FROM TB_YARN_SESSION_INFO
+    </select>
+
+    <update id="update" parameterType="com.datiip.rt.entity.YarnSessionEntity">
+        UPDATE TB_YARN_SESSION_INFO SET
+        <if test="applicationId != null">
+            APPLICATION_ID = #{applicationId},
+        </if>
+        <if test="jm != null">
+            JM = #{jm},
+        </if>
+        <if test="tm != null">
+            TM = #{tm},
+        </if>
+        <if test="containerNum != null">
+            CONTAINER_NUM = #{containerNum},
+        </if>
+        <if test="slot != null">
+            SLOT = #{slot},
+        </if>
+        <if test="queue != null">
+            QUEUE = #{queue},
+        </if>
+        <if test="appName != null">
+            APP_NAME = #{appName},
+        </if>
+        <if test="adress != null">
+            ADRESS = #{adress},
+        </if>
+        <if test="jmPort != null">
+            JM_PORT = #{jmPort},
+        </if>
+        <if test="restPort != null">
+            REST_PORT = #{restPort},
+        </if>
+        <if test="createUser != null">
+            CREATE_USER = #{createUser},
+        </if>
+        <if test="updateTime != null">
+            UPDATE_TIME = #{updateTime}
+        </if>
+        <if test="updateTime == null">
+            UPDATE_TIME = (SELECT SYSDATE FROM dual)
+        </if>
+        WHERE MODEL_ID = #{modelID}
+    </update>
+
+    <select id="get" parameterType="java.lang.String" resultMap="base">
+        SELECT <include refid="select"/> FROM TB_YARN_SESSION_INFO
+        WHERE MODEL_ID = #{_parameter}
+    </select>
+
+    <delete id="delete" parameterType="java.lang.String">
+        DELETE FROM TB_YARN_SESSION_INFO
+            WHERE MODEL_ID = #{_parameter}
+    </delete>
+</mapper>

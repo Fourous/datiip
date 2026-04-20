@@ -1,0 +1,36 @@
+include "service.conf"
+
+## web mvc配置
+ktor {
+  application {
+    modules = [com.datiip.rt.ctl.ApplicationKt.main]
+  }
+}
+
+##模型相关配置
+model {
+  localDev = true
+  ## 模型管理后台数据库配置
+  druid = ${datalake.druid.system} {
+    # stat监控信息,wall防御SQL注入攻击
+    filters = "stat,wall"
+  }
+  mapper = {
+    interface = "com.datiip.rt"
+    xml = "mapper"
+  }
+
+  ## fink job 依赖jar包目录
+  flinkJarPath = "build/install/datiip-rt-controller-shadow/lib"
+  flinkConfPath = "conf/flink"
+  
+  
+  ## 数据工厂数据仓库信息查询
+  warehouseResourceQuery = "http://127.0.0.1:30735/resource/datacenter/info/info"
+  ## 数据工厂数据目录信息查询
+  normResourceQuery = "http://127.0.0.1:30735/sdResource/info/getDataResourceInfo"
+
+  diversionKafkaDatalakeResourceID = "Kafka_5afae55ffdb94843935599061f78c614"
+  loaderKafkaDatalakeResourceID = "Kafka_5afae55ffdb94843935599061f78c614"
+  oracleResultDatalakeResourceID = "OracleDB_a270c9ec1da7476e956a6abe741c0598"
+}

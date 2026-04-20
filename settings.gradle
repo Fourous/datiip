@@ -1,0 +1,11 @@
+/**************************************************************************************************
+ * Copyright DATIIP. All rights reserved.
+ **************************************************************************************************/
+
+rootProject.name = 'datiip-rt'
+include 'datiip-rt-common'
+include 'datiip-rt-controller'
+include 'datiip-rt-functor'
+include 'datiip-rt-model'
+include 'datiip-rt-service'
+

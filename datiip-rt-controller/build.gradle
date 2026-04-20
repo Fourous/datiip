@@ -1,0 +1,59 @@
+/**************************************************************************************************
+ * Copyright DATIIP. All rights reserved.
+ **************************************************************************************************/
+
+dependencies {
+    compile libs.kSTDLibJDK8
+    compile libs.kReflect
+
+    compile libs.ktorJackson
+    compile libs.ktorNettyServer
+    compile libs.ktorLoactions
+    implementation libs.kotlinCoroutines
+
+//    compileOnly project(':datiip-rt-common')
+//    compileOnly project(':datiip-rt-functor')
+//    compileOnly project(':datiip-rt-model')
+
+    compile project(':datiip-rt-common')
+    compile project(':datiip-rt-functor')
+    compile project(':datiip-rt-model')
+
+    compile libs.flinkDist211
+    compile libs.flinkKafkaConnectorBase
+    compile libs.flinkKafkaConnector009
+    compile libs.flinkKafkaConnector010
+    compile libs.flinkKafkaConnector011
+    compile libs.kafkaClients
+
+    compile fileTree(dir: "$rootDir/libs/netty", includes: ["*.jar"])
+    compile fileTree(dir: "$rootDir/libs/flink", includes: ["*.jar"])
+    compile fileTree(dir: "$rootDir/libs/jersey", includes: ["*.jar"])
+
+    testCompile project(':datiip-rt-functor')
+    //testCompile libs.flinkDist211
+    testCompile libs.flinkKafkaConnectorBase
+    testCompile libs.flinkKafkaConnector009
+    testCompile libs.flinkKafkaConnector010
+    testCompile libs.flinkKafkaConnector011
+    testCompile libs.kafkaClients
+    testCompile fileTree(dir: "$rootDir/libs/netty", includes: ["*.jar"])
+    testCompile fileTree(dir: "$rootDir/libs/flink", includes: ["*.jar"])
+    testCompile fileTree(dir: "$rootDir/libs/jersey", includes: ["*.jar"])
+}
+
+/**************************************************************************************************/
+
+apply plugin: 'application'
+apply plugin: 'com.github.johnrengelman.shadow'
+
+mainClassName = "io.ktor.server.netty.EngineMain"
+
+shadowJar {
+    zip64 true
+    manifest {
+        attributes 'Main-Class': mainClassName
+    }
+}
+
+/**************************************************************************************************/

@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org/DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.datiip.rt.functor.mapper.FunctorMapper">
+    <sql id="baseSchema">
+        ENG_NAME,
+        TYPE,
+        CH_NAME,
+        CLASS_NAME,
+        DESCRIPTION,
+        FUNCTOR_SCHEMA,
+        FUNCTOR_VISIBLE
+    </sql>
+
+    <sql id="functorSchema">
+        ENG_NAME,
+        CH_NAME,
+        TYPE
+    </sql>
+
+    <resultMap id="base" type="com.datiip.rt.functor.entity.FunctorEntity">
+        <id column="ENG_NAME" property="engName" javaType="java.lang.String"/>
+        <result column="TYPE" property="type" javaType="java.lang.String"/>
+        <result column="CH_NAME" property="chName" javaType="java.lang.String"/>
+        <result column="CLASS_NAME" property="className" javaType="java.lang.String"/>
+        <result column="DESCRIPTION" property="description" javaType="java.lang.String"/>
+        <result column="FUNCTOR_SCHEMA" property="functorSchema" javaType="java.lang.String"/>
+        <result column="FUNCTOR_VISIBLE" property="functorVisible" javaType="java.lang.String"/>
+    </resultMap>
+
+    <insert id="insert" parameterType="com.datiip.rt.functor.entity.FunctorEntity">
+        INSERT INTO TB_FUNCTOR(
+        <include refid="baseSchema"/>
+        ) VALUES (
+        #{engName},
+        #{type},
+        #{chName},
+        #{className},
+        #{description},
+        #{functorSchema},
+        #{functorVisible}
+        )
+    </insert>
+
+    <insert id="insertOrUpdate" parameterType="com.datiip.rt.functor.entity.FunctorEntity">
+        <selectKey keyProperty="count" resultType="java.lang.Integer" order="BEFORE">
+            SELECT COUNT(*) FROM TB_FUNCTOR WHERE ENG_NAME = #{engName} AND TYPE = #{type}
+        </selectKey>
+        <if test="count == 0">
+            INSERT INTO TB_FUNCTOR(
+            <include refid="baseSchema"/>
+            ) VALUES (
+            #{engName},
+            #{type},
+            #{chName},
+            #{className},
+            #{description},
+            #{functorSchema},
+            #{functorVisible}
+            )
+        </if>
+        <if test="count > 0">
+            UPDATE TB_FUNCTOR SET
+            <if test="type != null">
+                TYPE = #{type},
+            </if>
+            <if test="chName != null">
+                CH_NAME = #{chName},
+            </if>
+            <if test="className != null">
+                CLASS_NAME = #{className},
+            </if>
+            <if test="description != null">
+                DESCRIPTION = #{description},
+            </if>
+            <if test="functorSchema != null">
+                FUNCTOR_SCHEMA = #{functorSchema},
+            </if>
+            FUNCTOR_VISIBLE = #{functorVisible}
+            WHERE ENG_NAME = #{engName}
+        </if>
+    </insert>
+
+    <select id="getAll" resultMap="base">
+        SELECT
+        <include refid="baseSchema"/>
+        FROM TB_FUNCTOR WHERE FUNCTOR_VISIBLE = '1'
+    </select>
+
+    <select id="getByNameAndType" resultMap="base" parameterType="com.datiip.rt.functor.entity.FunctorEntity">
+        SELECT
+        <include refid="baseSchema"/>
+        FROM TB_FUNCTOR
+        WHERE ENG_NAME = #{engName} AND TYPE = #{type}
+    </select>
+
+    <select id="getFunctorsByType" resultMap="base" parameterType="java.lang.String">
+        SELECT
+        <include refid="functorSchema"/>
+        FROM TB_FUNCTOR
+        WHERE FUNCTOR_VISIBLE = '1'
+        <if test="_parameter != null and _parameter != ''">
+            AND TYPE = #{_parameter}
+        </if>
+    </select>
+
+    <select id="getFunctorSchema" resultType="java.lang.String" parameterType="java.lang.String">
+        SELECT FUNCTOR_SCHEMA FROM TB_FUNCTOR
+        WHERE ENG_NAME = #{_parameter} AND FUNCTOR_VISIBLE = '1'
+    </select>
+
+    <select id="getListByNames" resultMap="base" parameterType="java.util.List">
+        SELECT
+        <include refid="baseSchema"/>
+        FROM TB_FUNCTOR
+        WHERE FUNCTOR_VISIBLE = '1' AND ENG_NAME IN
+        <foreach collection="list" index="0" item="functorName" open="(" close=")" separator=",">
+            #{functorName}
+        </foreach>
+    </select>
+
+    <delete id="delete" parameterType="com.datiip.rt.functor.entity.FunctorEntity">
+        DELETE FROM TB_FUNCTOR
+        WHERE ENG_NAME = #{engName} AND TYPE = #{type} AND FUNCTOR_VISIBLE = '1'
+    </delete>
+
+    <update id="update" parameterType="com.datiip.rt.functor.entity.FunctorEntity">
+        UPDATE TB_FUNCTOR SET
+        <if test="engName != null">
+            ENG_NAME = #{engName},
+        </if>
+        <if test="className != null">
+            CLASS_NAME = #{className},
+        </if>
+        <if test="chName != null">
+            CH_NAME = #{chName},
+        </if>
+        <if test="description != null">
+            DESCRIPTION = #{description},
+        </if>
+        <if test="type != null">
+            TYPE = #{type},
+        </if>
+        <if test="functorSchema != null">
+            FUNCTOR_SCHEMA = #{functorSchema},
+        </if>
+        <if test="functorVisible != null">
+            FUNCTOR_VISIBLE = #{functorVisible},
+        </if>
+        WHERE ENG_NAME = #{engName}
+    </update>
+</mapper>

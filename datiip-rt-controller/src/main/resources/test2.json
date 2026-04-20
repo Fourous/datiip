@@ -1,0 +1,64 @@
+{
+    "id": "loader",
+    "name": "数据入库与异步通知",
+    "parallelism": 2,
+    "macroJson":"",
+    "inlets": [
+        {
+            "name": "loaderSource",
+            "type": "result-inlet",
+            "parallelism": 2,
+            "resources": ["R-440100-1000000021"]
+        }
+    ],
+    "diversion": [
+    ],
+    "runlets": [
+        {
+            "name": "loader",
+            "type": "dataflow",
+            "parallelism": 2,
+            "depends": [
+                {
+                    "name": "loaderSource",
+                    "stream": "R-440100-1000000021"
+                }
+            ],
+            "functors": [
+                {
+                    "name": "loader",
+                    "functor": "loader",
+                    "depends": [
+                        {
+                            "name": "loaderSource",
+                            "stream": "R-440100-1000000021"
+                        }
+                    ],
+                    "properties": {
+                    }
+                }
+            ]
+        }
+    ],
+    "outlets": [
+        {
+            "name": "loaderJdbcSink",
+            "parallelism": 2,
+            "datalakeID": "globalOracle",
+            "tableName": "loader_oracle",
+            "depends":  {
+                "name": "loader",
+                "stream": "loader"
+            }
+        }
+    ],
+    "perParams":{
+        "modelID": "loader",
+        "jm":1024,
+        "tm":1024,
+        "containerNum":1,
+        "slot":2,
+        "queue":"default",
+        "appName": "yarn_session_loader"
+    }
+}

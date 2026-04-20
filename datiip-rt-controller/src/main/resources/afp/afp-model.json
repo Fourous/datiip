@@ -1,0 +1,81 @@
+{
+    "id": "audioFingerPrintIdentify",
+    "name": "固定音频",
+    "parallelism": 2,
+    "macroJson": "",
+    "inlets": [
+        {
+            "name": "inlet1",
+            "type": "diversion-inlet",
+            "parallelism": 2,
+            "resources": [
+                "R-440100-00000789"
+            ]
+        }
+    ],
+    "diversion": [],
+    "runlets": [
+        {
+            "name": "afp-runlet",
+            "type": "dataflow",
+            "parallelism": 2,
+            "depends": [
+                {
+                    "name": "inlet1",
+                    "stream": "R-440100-00000789"
+                }
+            ],
+            "functors": [
+                {
+                    "name": "audioFingerPrintIdentify",
+                    "functor": "audioFingerPrintIdentify",
+                    "depends": [
+                        {
+                            "name": "inlet1",
+                            "stream": "R-440100-00000789"
+                        }
+                    ],
+                    "properties": {
+                        "timeOut": "3",
+                        "timeUnit": "MINUTES",
+                        "capacity": "200",
+                        "userId": "admin",
+                        "engine": "hz",
+                        "voiceUrl": "http://192.192.196.9:10080/vdfs/voice/all/{afpid}?mop=convert&toCodec=wav",
+                        "column1": "voice_keya",
+                        "column2": "voice_keyb",
+                        "opid": "123456",
+                        "engineUrlM": [
+                            {
+                                "name": "hz",
+                                "url": "http://192.192.196.9:1066/audiofingerprint/identify"
+                            }
+                        ],
+                        "score": "80"
+                    }
+                }
+            ]
+        }
+    ],
+    "outlets": [
+        {
+            "name": "outlet1",
+            "parallelism": 2,
+            "datalakeID": "TeligenKafka_b247d63d416b4876a7db1a2a6a4fba13",
+            "tableName": "rtw_result_output",
+            "depends": {
+                "name": "afp-runlet",
+                "stream": "audioFingerPrintIdentify"
+            }
+        }
+    ],
+    "perParams": {
+        "modelID": "audioFingerPrintIdentifyV3",
+        "jm": 1024,
+        "tm": 1024,
+        "containerNum": 1,
+        "slot": 3,
+        "queue": "default",
+        "appName": "yarn_session_audioFingerPrintIdentify"
+    }
+}

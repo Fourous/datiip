@@ -1,0 +1,39 @@
+{
+    "id": "voicePrintIdentify",
+    "modelID": "voicePrintIdentify",
+    "startTime": "2020-03-27 00:00:00",
+    "endTime": "2100-03-27 00:00:00",
+    "modelMission": {
+        "runlets": [
+            {
+                "name": "vpi-runlet",
+                "functors": [
+                    {
+                        "name": "voicePrintIdentify",
+                        "functor": "voicePrintIdentify",
+                        "properties": {
+                            "userId": "admin",
+                            "engine": "hz",
+                            "voiceUrl": "{afpid}",
+                            "engineServiceIds": "B3DF980601FB812DE05011AC0200BD39",
+                            "columnIndex1": 0,
+                            "columnIndex2": 1,
+                            "opid": "123456",
+                            "apiUrl": "http://192.192.196.10:10012/compareObjectById?async=false&catalogId=catalogid&catalogName=%E5%85%B3%E8%81%94%E6%A1%88%E4%BB%B6%E5%90%8D%E7%A7%B0&orgName=orgName&recordResult=true&recordTaskInfo=true&remark=remark&userId=admin&userName=userName",
+                            "afps": [
+                                {
+                                    "taskId": "B182296602391619428479",
+                                    "afpId": "A12341241647487663575",
+                                    "score": 80
+                                }
+                            ]
+                        }
+                    }
+                ]
+            }
+        ]
+    },
+    "diversionMission": {},
+    "notify": "",
+    "userID": "admin"
+}

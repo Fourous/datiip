@@ -1,0 +1,35 @@
+<!-- https://www.playframework.com/documentation/latest/SettingsLogger -->
+<configuration>
+    <appender name="console" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%date [%level] %logger in %thread - %message%n%xException</pattern>
+        </encoder>
+    </appender>
+
+    <appender name="logfile" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <File>${application.home:-.}/logs/datiipRT.log</File>
+        <Append>true</Append>
+        <encoder>
+            <pattern>%date [%level] %logger in %thread - %message%n%xException</pattern>
+        </encoder>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>datiipRT.%d{yyyy-MM-dd}.log</fileNamePattern>
+            <maxHistory>90</maxHistory>
+        </rollingPolicy>
+    </appender>
+
+    <appender name="asyncStdout" class="ch.qos.logback.classic.AsyncAppender">
+        <appender-ref ref="console" />
+    </appender>
+
+    <appender name="asyncFile" class="ch.qos.logback.classic.AsyncAppender">
+        <appender-ref ref="logfile" />
+    </appender>
+
+    <logger name="org.apache.flink.runtime.rest.RestClient" level="OFF"/>
+
+    <root level="INFO">
+        <appender-ref ref="asyncStdout"/>
+        <appender-ref ref="asyncFile"/>
+    </root>
+</configuration>

@@ -1,0 +1,32 @@
+{
+    "id": "inLidKwsIdentify",
+    "modelID": "inLidKwsIdentify",
+    "startTime": "2020-03-27 00:00:00",
+    "endTime": "2100-03-27 00:00:00",
+    "modelMission": {
+        "runlets": [
+            {
+                "name": "kws-runlet",
+                "functors": [
+                    {
+                        "name": "inLidKwsIdentify",
+                        "functor": "inLidKwsIdentify",
+                        "properties": {
+                            "userId": "admin",
+                            "engine": "hz",
+                            "voiceUrl": "/var/ai/nfs/Torch-KWT-main-CN_20211125/long_audios/gongan/{afpid}.wav",
+                            "columnIndex1": 0,
+                            "columnIndex2": 1,
+                            "opid": "123456",
+                            "apiUrl": "http://192.192.180.11:5001/InLidKws/identify",
+                            "score": 80.0
+                        }
+                    }
+                ]
+            }
+        ]
+    },
+    "diversionMission": {},
+    "notify": "",
+    "userID": "admin"
+}

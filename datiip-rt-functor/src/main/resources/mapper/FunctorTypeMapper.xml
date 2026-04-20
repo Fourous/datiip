@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org/DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.datiip.rt.functor.mapper.FunctorTypeMapper">
+    <sql id="baseSchema">
+        TYPE,
+        CH_NAME
+    </sql>
+
+    <resultMap id="base" type="com.datiip.rt.functor.entity.FunctorTypeEntity">
+        <id column="TYPE" property="type" javaType="java.lang.String"/>
+        <result column="CH_NAME" property="chName" javaType="java.lang.String"/>
+    </resultMap>
+
+    <insert id="insert" parameterType="com.datiip.rt.functor.entity.FunctorTypeEntity">
+        INSERT INTO TB_FUNCTOR_TYPE(
+        <include refid="baseSchema"/>
+        ) VALUES (
+        #{type},
+        #{chName}
+        )
+    </insert>
+
+    <select id="getAll" resultMap="base">
+        SELECT
+        <include refid="baseSchema"/>
+        FROM TB_FUNCTOR_TYPE
+    </select>
+
+    <select id="get" resultMap="base">
+        SELECT
+        <include refid="baseSchema"/>
+        FROM TB_FUNCTOR_TYPE
+        WHERE TYPE = #{_parameter}
+    </select>
+
+    <delete id="delete" parameterType="java.lang.String">
+        DELETE FROM TB_FUNCTOR_TYPE
+            WHERE TYPE = #{_parameter}
+    </delete>
+
+    <update id="update" parameterType="com.datiip.rt.functor.entity.FunctorTypeEntity">
+        UPDATE TB_FUNCTOR_TYPE SET
+        <if test="chName != null">
+            CH_NAME = #{chName},
+        </if>
+        WHERE TYPE = #{type}
+    </update>
+</mapper>

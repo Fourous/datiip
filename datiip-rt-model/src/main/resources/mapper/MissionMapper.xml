@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org/DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.datiip.rt.mapper.MissionMapper">
+
+    <sql id="insert">
+        ID,
+        MISSION_ID,
+        MODEL_ID,
+        USER_ID,
+        MISSION_JSON,
+        MISSION_STATUS,
+        CREATE_TIME,
+        START_TIME,
+        END_TIME
+    </sql>
+
+    <sql id="select">
+        MISSION_ID,
+        MODEL_ID,
+        USER_ID,
+        MISSION_JSON,
+        MISSION_STATUS,
+        CREATE_TIME,
+        UPDATE_TIME,
+        START_TIME,
+        END_TIME
+    </sql>
+
+    <resultMap id="base" type="com.datiip.rt.entity.MissionEntity">
+        <id column="ID" property="id" javaType="java.lang.String"/>
+        <result column="MISSION_ID" property="missionID" javaType="java.lang.String"/>
+        <result column="MODEL_ID" property="modelID" javaType="java.lang.String"/>
+        <result column="USER_ID" property="userID" javaType="java.lang.String"/>
+        <result column="MISSION_JSON" property="missionJson" javaType="java.lang.String" jdbcType="CLOB" typeHandler="org.apache.ibatis.type.ClobTypeHandler"/>
+        <result column="MISSION_STATUS" property="missionStatus" javaType="java.lang.String"/>
+        <result column="CREATE_TIME" property="createTime" javaType="java.util.Date"/>
+        <result column="UPDATE_TIME" property="updateTime" javaType="java.util.Date"/>
+        <result column="START_TIME" property="startTime" javaType="java.util.Date"/>
+        <result column="END_TIME" property="endTime" javaType="java.util.Date"/>
+    </resultMap>
+
+    <insert id="insert" parameterType="com.datiip.rt.entity.MissionEntity">
+        INSERT INTO TB_MISSION_INFO(
+            <include refid="insert"/>
+        ) VALUES (
+            #{id},
+            #{missionID},
+            #{modelID},
+            #{userID},
+            #{missionJson},
+            #{missionStatus},
+            #{createTime},
+            #{startTime},
+            #{endTime}
+        )
+    </insert>
+
+    <insert id="insertOrUpdate" parameterType="com.datiip.rt.entity.MissionEntity">
+        <selectKey keyProperty="count" resultType="java.lang.Integer" order="BEFORE">
+            SELECT COUNT(*) FROM TB_MISSION_INFO WHERE MISSION_ID = #{missionID}
+        </selectKey>
+        <if test="count == 0">
+            INSERT INTO TB_MISSION_INFO(
+                <include refid="insert"/>
+            ) VALUES (
+                #{id},
+                #{missionID},
+                #{modelID},
+                #{userID},
+                #{missionJson},
+                #{missionStatus},
+                #{createTime},
+                #{startTime},
+                #{endTime}
+            )
+        </if>
+        <if test="count > 0">
+            UPDATE TB_MISSION_INFO SET
+                <if test="missionJson != null">
+                    MISSION_JSON = #{missionJson},
+                </if>
+                <if test="missionStatus != null">
+                    MISSION_STATUS = #{missionStatus},
+                </if>
+                <if test="startTime != null">
+                    START_TIME = #{startTime},
+                </if>
+                <if test="endTime != null">
+                    END_TIME = #{endTime},
+                </if>
+                <if test="updateTime != null">
+                    UPDATE_TIME = #{updateTime}
+                </if>
+                <if test="updateTime == null">
+                    UPDATE_TIME = (SELECT SYSDATE FROM dual)
+                </if>
+            WHERE MISSION_ID = #{missionID}
+        </if>
+    </insert>
+
+    <select id="get" parameterType="java.lang.String" resultMap="base">
+        SELECT <include refid="select"/> FROM TB_MISSION_INFO
+            WHERE MISSION_ID = #{_parameter}
+    </select>
+
+    <delete id="delete" parameterType="java.lang.String">
+        DELETE FROM TB_MISSION_INFO
+            WHERE MISSION_ID = #{_parameter}
+    </delete>
+
+    <update id="update" parameterType="com.datiip.rt.entity.MissionEntity">
+        UPDATE TB_MISSION_INFO SET
+            <if test="missionJson != null">
+                MISSION_JSON = #{missionJson},
+            </if>
+            <if test="missionStatus != null">
+                MISSION_STATUS = #{missionStatus},
+            </if>
+            <if test="startTime != null">
+                START_TIME = #{startTime},
+            </if>
+            <if test="endTime != null">
+                END_TIME = #{endTime},
+            </if>
+            <if test="updateTime != null">
+                UPDATE_TIME = #{updateTime}
+            </if>
+            <if test="updateTime == null">
+                UPDATE_TIME = (SELECT SYSDATE FROM dual)
+            </if>
+        WHERE MISSION_ID = #{missionID}
+    </update>
+
+    <select id="getMissionsByModelID" parameterType="java.lang.String" resultMap="base">
+        SELECT <include refid="select"/> FROM TB_MISSION_INFO
+        WHERE MODEL_ID = #{_parameter}
+    </select>
+
+    <select id="getMissionsByModelIDWithStatus" parameterType="com.datiip.rt.entity.MissionEntity" resultMap="base">
+        SELECT <include refid="select"/> FROM TB_MISSION_INFO
+        WHERE MODEL_ID = #{modelID} AND MISSION_STATUS = #{missionStatus}
+    </select>
+
+    <select id="getMissionCountByModelID" parameterType="java.lang.String" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM TB_MISSION_INFO
+            WHERE MODEL_ID = #{_parameter}
+    </select>
+
+    <select id="getAllMissionCount" resultType="java.util.Map">
+        SELECT MODEL_ID, COUNT(*) AS TOTAL FROM TB_MISSION_INFO GROUP BY MODEL_ID
+    </select>
+</mapper>

@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org/DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.datiip.rt.mapper.ModelMapper">
+
+    <sql id="insert">
+        ID,
+        MODEL_ID,
+        MODEL_NAME,
+        PARALLELISM,
+        MODEL_JSON,
+        MACRO_JSON,
+        PER_PARAMS,
+        MODEL_STATUS,
+        CREATE_TIME
+    </sql>
+
+    <sql id="select">
+        MODEL_ID,
+        APPLICATION_ID,
+        MODEL_NAME,
+        PARALLELISM,
+        MODEL_STATUS,
+        MODEL_JSON,
+        JOB_ID,
+        CREATE_TIME,
+        UPDATE_TIME,
+        CREATE_USER,
+        START_USER,
+        STOP_USER,
+        PER_PARAMS
+    </sql>
+
+    <resultMap id="base" type="com.datiip.rt.entity.ModelEntity">
+        <id column="ID" property="id" javaType="java.lang.String"/>
+        <result column="MODEL_ID" property="modelID" javaType="java.lang.String"/>
+        <result column="APPLICATION_ID" property="applicationId" javaType="java.lang.String"/>
+        <result column="MODEL_NAME" property="modelName" javaType="java.lang.String"/>
+        <result column="PARALLELISM" property="parallelism" javaType="java.lang.Integer"/>
+        <result column="MODEL_STATUS" property="modelStatus" javaType="java.lang.String"/>
+        <result column="MODEL_JSON" property="modelJson" javaType="java.lang.String" jdbcType="CLOB" typeHandler="org.apache.ibatis.type.ClobTypeHandler"/>
+        <result column="JOB_ID" property="jobID" javaType="java.lang.String"/>
+        <result column="CREATE_TIME" property="createTime" javaType="java.util.Date"/>
+        <result column="UPDATE_TIME" property="updateTime" javaType="java.util.Date"/>
+        <result column="CREATE_USER" property="createUser" javaType="java.lang.String"/>
+        <result column="START_USER" property="startUser" javaType="java.lang.String"/>
+        <result column="STOP_USER" property="stopUser" javaType="java.lang.String"/>
+        <result column="PER_PARAMS" property="perParams" javaType="java.lang.String" jdbcType="CLOB" typeHandler="org.apache.ibatis.type.ClobTypeHandler"/>
+        <collection column="MODEL_ID" property="missionList" ofType="com.datiip.rt.entity.MissionEntity" select="com.datiip.rt.mapper.MissionMapper.getMissionsByModelID"/>
+    </resultMap>
+
+    <insert id="insert" parameterType="com.datiip.rt.entity.ModelEntity">
+        INSERT INTO TB_MODEL_INFO(
+            <include refid="insert"/>
+        ) VALUES (
+            #{id},
+            #{modelID},
+            #{modelName},
+            #{parallelism},
+            #{modelJson},
+            #{macroJson},
+            #{perParams},
+            #{modelStatus},
+            #{createTime}
+        )
+    </insert>
+
+    <insert id="insertOrUpdate" parameterType="com.datiip.rt.entity.ModelEntity">
+        <selectKey keyProperty="count" resultType="java.lang.Integer" order="BEFORE">
+            SELECT COUNT(*) FROM TB_MODEL_INFO WHERE MODEL_ID = #{modelID}
+        </selectKey>
+        <if test="count == 0">
+            INSERT INTO TB_MODEL_INFO(
+                <include refid="insert"/>
+            ) VALUES (
+                #{id},
+                #{modelID},
+                #{modelName},
+                #{parallelism},
+                #{modelJson},
+                #{macroJson},
+                #{perParams},
+                #{modelStatus},
+                #{createTime}
+            )
+        </if>
+        <if test="count > 0">
+            UPDATE TB_MODEL_INFO SET
+                <if test="modelName != null">
+                    MODEL_NAME = #{modelName},
+                </if>
+                <if test="parallelism != null">
+                    PARALLELISM = #{parallelism},
+                </if>
+                <if test="modelJson != null">
+                    MODEL_JSON = #{modelJson},
+                </if>
+                <if test="macroJson != null">
+                    MACRO_JSON = #{macroJson},
+                </if>
+                <if test="perParams != null">
+                    PER_PARAMS = #{perParams},
+                </if>
+                <if test="updateTime != null">
+                    UPDATE_TIME = #{updateTime}
+                </if>
+                <if test="updateTime == null">
+                    UPDATE_TIME = (SELECT SYSDATE FROM dual)
+                </if>
+            WHERE MODEL_ID = #{modelID}
+        </if>
+    </insert>
+
+    <select id="getAll" resultMap="base">
+        SELECT <include refid="select"/> FROM TB_MODEL_INFO
+    </select>
+
+    <update id="update" parameterType="com.datiip.rt.entity.ModelEntity">
+        UPDATE TB_MODEL_INFO SET
+            <if test="modelName != null">
+                MODEL_NAME = #{modelName},
+            </if>
+            <if test="applicationId != null">
+                APPLICATION_ID = #{applicationId},
+            </if>
+            <if test="applicationId == null">
+                APPLICATION_ID = '',
+            </if>
+            <if test="parallelism != null">
+                PARALLELISM = #{parallelism},
+            </if>
+            <if test="modelStatus != null">
+                MODEL_STATUS = #{modelStatus},
+            </if>
+            <if test="modelJson != null">
+                MODEL_JSON = #{modelJson},
+            </if>
+            <if test="macroJson != null">
+                MACRO_JSON = #{macroJson},
+            </if>
+            <if test="jobID != null">
+                JOB_ID = #{jobID},
+            </if>
+            <if test="startUser != null">
+                START_USER = #{startUser},
+            </if>
+            <if test="stopUser != null">
+                STOP_USER = #{stopUser},
+            </if>
+            <if test="perParams != null">
+                PER_PARAMS = #{perParams},
+            </if>
+            <if test="updateTime != null">
+                UPDATE_TIME = #{updateTime}
+            </if>
+            <if test="updateTime == null">
+                UPDATE_TIME = (SELECT SYSDATE FROM dual)
+            </if>
+        WHERE MODEL_ID = #{modelID}
+    </update>
+
+    <select id="get" parameterType="java.lang.String" resultMap="base">
+        SELECT <include refid="select"/> FROM TB_MODEL_INFO
+            WHERE MODEL_ID = #{_parameter}
+    </select>
+
+    <delete id="delete" parameterType="java.lang.String">
+        DELETE FROM TB_MODEL_INFO
+            WHERE MODEL_ID = #{_parameter}
+    </delete>
+</mapper>

@@ -1,0 +1,47 @@
+/**************************************************************************************************
+ * Copyright DATIIP. All rights reserved.
+ **************************************************************************************************/
+
+dependencies {
+    compile libs.kSTDLibJDK8
+    compile libs.kReflect
+
+    compile libs.fasterxmlJacksonAnnotations
+    compile libs.fasterxmlJacksonDatabind
+    compile libs.fasterxmlJacksonCore
+    compile libs.fasterxmlJacksonModuleK
+    compile (libs.okHttp){
+        exclude module:"okio"
+    }
+    compile libs.okio
+    compile libs.fastJson
+    compileOnly libs.kafkaClients
+    compileOnly libs.flinkDist211
+
+    compileOnly libs.flinkKafkaConnectorBase
+    compileOnly libs.flinkKafkaConnector009
+    compileOnly libs.flinkKafkaConnector010
+    compileOnly libs.flinkKafkaConnector011
+
+    compileOnly project(':datiip-rt-common')
+
+    compile libs.jedis
+    implementation libs.kotlinCoroutines
+
+    testCompile project(':datiip-rt-common')
+    testCompile libs.flinkDist211
+}
+
+apply plugin: "com.github.johnrengelman.shadow"
+
+sourceSets {
+    main {
+        java {
+            exclude 'com/datiip/rt/functor/outlet/ice/chanel/**'
+        }
+    }
+}
+
+/**************************************************************************************************/
+
+/**************************************************************************************************/

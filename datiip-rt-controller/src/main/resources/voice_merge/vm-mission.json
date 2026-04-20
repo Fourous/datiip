@@ -1,0 +1,25 @@
+{
+    "id": "voiceMerge",
+    "modelID": "voiceMerge",
+    "startTime": "2020-03-27 00:00:00",
+    "endTime": "2100-03-27 00:00:00",
+    "modelMission": {
+        "runlets": [
+            {
+                "name": "vm-runlet",
+                "functors": [
+                    {
+                        "name": "voiceMerge",
+                        "functor": "voiceMerge",
+                        "properties": {
+                            "time_agg": 5
+                        }
+                    }
+                ]
+            }
+        ]
+    },
+    "diversionMission": {},
+    "notify": "",
+    "userID": "admin"
+}

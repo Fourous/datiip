@@ -1,0 +1,37 @@
+/**************************************************************************************************
+ * Copyright DATIIP. All rights reserved.
+ **************************************************************************************************/
+
+dependencies {
+    compile libs.kSTDLibJDK8
+    compile libs.kReflect
+
+    compile libs.ktorJackson
+    compile libs.ktorNettyServer
+    compile libs.ktorLoactions
+    implementation libs.kotlinCoroutines
+
+    compileOnly project(':datiip-rt-common')
+    compileOnly project(':datiip-rt-functor')
+    compileOnly project(':datiip-rt-model')
+}
+
+repositories {
+    mavenCentral()
+}
+
+/**************************************************************************************************/
+
+apply plugin: 'application'
+apply plugin: 'com.github.johnrengelman.shadow'
+
+mainClassName = "io.ktor.server.netty.EngineMain"
+
+shadowJar {
+    zip64 true
+    manifest {
+        attributes 'Main-Class': mainClassName
+    }
+}
+
+/**************************************************************************************************/

@@ -1,0 +1,68 @@
+{
+    "id": "voiceMerge",
+    "name": "语音融合",
+    "parallelism": 2,
+    "macroJson": "",
+    "inlets": [
+        {
+            "name": "inlet1",
+            "type": "origin-inlet",
+            "parallelism": 2,
+            "resources": [
+                "R-440000-00001427"
+            ]
+        }
+    ],
+    "diversion": [],
+    "runlets": [
+        {
+            "name": "vm-runlet",
+            "type": "dataflow",
+            "parallelism": 2,
+            "depends": [
+                {
+                    "name": "inlet1",
+                    "stream": "R-440000-00001427"
+                }
+            ],
+            "functors": [
+                {
+                    "name": "voiceMerge",
+                    "functor": "voiceMerge",
+                    "depends": [
+                        {
+                            "name": "inlet1",
+                            "stream": "R-440000-00001427"
+                        }
+                    ],
+                    "properties": {
+                        "time_agg": "5",
+                        "column1": "voice_keya",
+                        "column2": "voice_keyb"
+                    }
+                }
+            ]
+        }
+    ],
+    "outlets": [
+        {
+            "name": "voiceMerge-outlet",
+            "parallelism": 2,
+            "datalakeID": "Kafka_5db996c2b134415db78ab8b970e1a21d",
+            "tableName": "rtw_result_output5min",
+            "depends": {
+                "name": "vm-runlet",
+                "stream": "voiceMerge"
+            }
+        }
+    ],
+    "perParams": {
+        "modelID": "voiceMerge",
+        "jm": 1024,
+        "tm": 1024,
+        "containerNum": 1,
+        "slot": 3,
+        "queue": "default",
+        "appName": "yarn_session_voiceMerge"
+    }
+}

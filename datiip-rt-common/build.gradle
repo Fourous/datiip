@@ -1,0 +1,26 @@
+/**************************************************************************************************
+ * Copyright DATIIP. All rights reserved.
+ **************************************************************************************************/
+
+dependencies {
+    compile libs.kSTDLibJDK8
+    compile libs.kReflect
+
+    compile libs.fasterxmlJacksonAnnotations
+    compile libs.fasterxmlJacksonDatabind
+    compile libs.fasterxmlJacksonCore
+    compile libs.fasterxmlJacksonModuleK
+
+    compile libs.typesafeConfig
+    compile libs.redisson
+
+    compile libs.oracleJdbc
+    compile libs.druid
+    compile libs.mybatis
+
+    compileOnly libs.flinkDist211
+}
+
+/**************************************************************************************************/
+
+/**************************************************************************************************/

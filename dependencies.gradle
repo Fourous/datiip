@@ -1,0 +1,161 @@
+/**************************************************************************************************
+ * Copyright DATIIP. All rights reserved.
+ **************************************************************************************************/
+
+ext {
+    versions = [:]
+    libs = [:]
+}
+
+versions += [
+    // for kotlin
+    kotlinVersion: "1.3.61",
+    kotlinCoroutinesVersion: "1.3.3",
+    // for kto
+    ktorVersion: "1.2.2",
+    logbackVersion: "1.2.3",
+    // for flink
+    flinkVersion: "1.7.2",
+    // for json schema
+    jsonSchemaVersion: "1.11.1",
+    validationVersion: "1.1.0.Final",
+    validatorVersion: "5.2.4.Final",
+    elApiVersion: "2.2.4",
+    // for kafka client
+    kafkaMVersion: "0.10",
+    kafkaVersion: "2.1.0",
+    snappyVersion: "1.1.2.6",
+    commonsCommpressVersion: "1.8.1",
+    // for json
+    fasterxmlVersion: "2.9.8",
+    codehausJacksonVersion: "1.9.13",
+    fastJsonVersion: "1.2.70",
+    // for log4j
+    log4jVersion: "1.2.17",
+    slf4jVersion: "1.7.21",
+    slf4jAPIVersion: "1.7.25",
+    // for configure
+    typesafeConfigVersion: "1.3.1",
+    // for jdbc
+    mybatisVersion: "3.4.6",
+    druidVersion: "1.1.10",
+    oracleVersion: "11.2.0.3",
+    // other
+    poiVersion: "3.14",
+    pool2Version: "2.3",
+    commonsIOVersion: "2.1",
+    commonsLangVersioin: "2.6",
+    commonsCodecVersion: "1.10",
+    // for plugins
+    dokkaVersion: "0.9.17",
+    shadowVersion: "4.0.2",
+    // for ice
+    iceVersion: "3.4.2",
+    mysqlVersion: "8.0.13",
+    okHttpVersion: "3.12.12",
+    redissonVersion: "3.8.2",
+    jedis: "3.3.0",
+    okioVersion: "1.15.0",
+    flinkShadedHadoop2UberVersion: "1.7.2"
+]
+
+//Add Kafka version
+def defaultKafka09Version = '0.9.0.1'
+def defaultKafka010Version = '0.10.2.1'
+def defaultKafka011Version = '0.11.0.2'
+if (hasProperty('kafkaMVersion')) {
+    if (kafkaMVersion == '0.9') {
+        versions["kafkaVersion"] = defaultKafka09Version
+        versions["slf4jVersion"] = "1.7.16"
+        versions["commonsCodecVersion"] = "1.10"
+    } else if (kafkaMVersion == '0.10') {
+        versions["kafkaVersion"] = defaultKafka010Version
+        versions["slf4jVersion"] = "1.7.21"
+        versions["commonsCodecVersion"] = "1.11"
+        versions["snappyVersion"] = "1.1.2.6"
+    } else if (kafkaMVersion == '0.11') {
+        versions["kafkaVersion"] = defaultKafka011Version
+        versions["slf4jVersion"] = "1.7.25"
+        versions["commonsCodecVersion"] = "1.11"
+        versions["snappyVersion"] = "1.1.2.6"
+    }
+}
+
+// Add Kafka Major version
+def kafkaSVersion = versions.kafkaVersion.substring(0, versions.kafkaVersion.lastIndexOf("."))
+versions["kafkaMVersion"] = kafkaSVersion.substring(0, kafkaSVersion.lastIndexOf("."))
+
+libs += [
+    // for kotlin
+    kSTDLibJDK8: "org.jetbrains.kotlin:kotlin-stdlib-jdk8:${versions.kotlinVersion}",
+    kCompiler: "org.jetbrains.kotlin:kotlin-compiler:${versions.kotlinVersion}",
+    kReflect: "org.jetbrains.kotlin:kotlin-reflect:${versions.kotlinVersion}",
+    kScriptRuntime: "org.jetbrains.kotlin:kotlin-script-runtime:${versions.kotlinVersion}",
+    kScriptingCommon: "org.jetbrains.kotlin:kotlin-scripting-common:${versions.kotlinVersion}",
+    kScriptingJVM: "org.jetbrains.kotlin:kotlin-scripting-jvm:${versions.kotlinVersion}",
+    kScriptingJVMHost: "org.jetbrains.kotlin:kotlin-scripting-jvm-host:${versions.kotlinVersion}",
+    kScriptingJVMHostEmbeddable: "org.jetbrains.kotlin:kotlin-scripting-jvm-host-embeddable:${versions.kotlinVersion}",
+    kotlinCoroutines: "org.jetbrains.kotlinx:kotlinx-coroutines-core:${versions.kotlinCoroutinesVersion}",
+    // for ktor
+    ktorJackson: "io.ktor:ktor-jackson:${versions.ktorVersion}",
+    ktorNettyServer: "io.ktor:ktor-server-netty:${versions.ktorVersion}",
+    ktorLoactions: "io.ktor:ktor-locations:${versions.ktorVersion}",
+    ktorMetrics: "io.ktor:ktor-metrics:${versions.ktorVersion}",
+    ktoHtmlBuilder: "io.ktor:ktor-html-builder:${versions.ktorVersion}",
+    ktorServerHostCommon: "io.ktor:ktor-server-host-common:${versions.ktorVersion}",
+    ktorWebsockets: "io.ktor:ktor-websockets:${versions.ktorVersion}",
+    ktorClientCore: "io.ktor:ktor-client-core:${versions.ktorVersion}",
+    ktorClientApache: "io.ktor:ktor-client-apache:${versions.ktorVersion}",
+    ktorClientWebsockets: "io.ktor:ktor-client-websockets:${versions.ktorVersion}",
+    logback: "ch.qos.logback:logback-classic:${versions.logbackVersion}",
+    // for flink
+    flinkDist211: "org.apache.flink:flink-dist_2.11:${versions.flinkVersion}",
+    flinkKafkaConnectorBase: "org.apache.flink:flink-connector-kafka-base_2.11:${versions.flinkVersion}",
+    flinkKafkaConnector009: "org.apache.flink:flink-connector-kafka-0.9_2.11:${versions.flinkVersion}",
+    flinkKafkaConnector010: "org.apache.flink:flink-connector-kafka-0.10_2.11:${versions.flinkVersion}",
+    flinkKafkaConnector011: "org.apache.flink:flink-connector-kafka-0.11_2.11:${versions.flinkVersion}",
+    // for json schema
+    jsonSchema: "com.github.everit-org.json-schema:org.everit.json.schema:${versions.jsonSchemaVersion}",
+    validationApi: "javax.validation:validation-api:${versions.validationVersion}",
+    validator: "org.hibernate:hibernate-validator:${versions.validatorVersion}",
+    elApi: "javax.el:javax.el-api:${versions.elApiVersion}",
+    // for kafka client
+    kafkaClients: "org.apache.kafka:kafka-clients:${versions.kafkaVersion}",
+    snappyJava: "org.xerial.snappy:snappy-java:${versions.snappyVersion}",
+    commonsCompress: "org.apache.commons:commons-compress:${versions.commonsCommpressVersion}",
+    // for json
+    fasterxmlJacksonAnnotations: "com.fasterxml.jackson.core:jackson-annotations:${versions.fasterxmlVersion}",
+    fasterxmlJacksonDatabind: "com.fasterxml.jackson.core:jackson-databind:${versions.fasterxmlVersion}",
+    fasterxmlJacksonCore: "com.fasterxml.jackson.core:jackson-core:${versions.fasterxmlVersion}",
+    fasterxmlJacksonModuleK: "com.fasterxml.jackson.module:jackson-module-kotlin:${versions.fasterxmlVersion}",
+    fasterxmlJackonDataFormat: "com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:${versions.fasterxmlVersion}",
+    codehausJacksonMapperAsl: "org.codehaus.jackson:jackson-mapper-asl:${versions.codehausJacksonVersion}",
+    codehausJacksonCoreAsl: "org.codehaus.jackson:jackson-core-asl:${versions.codehausJacksonVersion}",
+    //fast json
+    fastJson: "com.alibaba:fastjson:${versions.fastJsonVersion}",
+    // for log4j
+    log4j: "log4j:log4j:${versions.log4jVersion}",
+    slf4jLog4j12: "org.slf4j:slf4j-log4j12:${versions.slf4jVersion}",
+    slf4jAPI: "org.slf4j:slf4j-api:${versions.slf4jAPIVersion}",
+    // for configure
+    typesafeConfig: "com.typesafe:config:${versions.typesafeConfigVersion}",
+    // for jdbc for mybatis
+    mybatis: "org.mybatis:mybatis:${versions.mybatisVersion}",
+    druid: "com.alibaba:druid:${versions.druidVersion}",
+    oracleJdbc: "com.oracle.database.jdbc:ojdbc8:19.3.0.0",
+    // other
+    poi: "org.apache.poi:poi:${versions.poiVersion}",
+    commonsPool2: "org.apache.commons:commons-pool2:${versions.pool2Version}",
+    commonsIO: "commons-io:commons-io:${versions.commonsIOVersion}",
+    commonsLang: "commons-lang:commons-lang:${versions.commonsLangVersioin}",
+    commonsCodec: "commons-codec:commons-codec:${versions.commonsCodecVersion}",
+    // for ice
+    ice: "com.zeroc:ice:${versions.iceVersion}",
+    mysql: "mysql:mysql-connector-java:${versions.mysqlVersion}",
+    // okHttp
+    okHttp: "com.squareup.okhttp3:okhttp:${versions.okHttpVersion}",
+    redisson: "org.redisson:redisson:${versions.redissonVersion}",
+    jedis: "redis.clients:jedis:${versions.jedis}",
+    okio: "com.squareup.okio:okio:${versions.okioVersion}",
+    flinkShadedHadoop2Uber: "org.apache.flink:flink-shaded-hadoop2-uber:${versions.flinkShadedHadoop2UberVersion}"
+]

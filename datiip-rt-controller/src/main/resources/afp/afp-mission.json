@@ -1,0 +1,38 @@
+{
+    "id": "audioFingerPrintIdentify",
+    "modelID": "audioFingerPrintIdentify",
+    "startTime": "2020-03-27 00:00:00",
+    "endTime": "2100-03-27 00:00:00",
+    "modelMission": {
+        "runlets": [
+            {
+                "name": "afp-runlet",
+                "functors": [
+                    {
+                        "name": "audioFingerPrintIdentify",
+                        "functor": "audioFingerPrintIdentify",
+                        "properties": {
+                            "userId": "admin",
+                            "engine": "hz",
+                            "voiceUrl": "http://192.192.196.9:10080/vdfs/voice/all/TB_UPLOAD/{afpid}?mop=convert&toCodec=wav",
+                            "columnIndex1": 0,
+                            "columnIndex2": 1,
+                            "opid": "123456",
+                            "apiUrl": "http://192.192.196.9:1066/audiofingerprint/identify",
+                            "afps": [
+                                {
+                                    "taskId": "B182296602391619428479",
+                                    "afpId": "2D2606A624FA6B4F",
+                                    "score": 80
+                                }
+                            ]
+                        }
+                    }
+                ]
+            }
+        ]
+    },
+    "diversionMission": {},
+    "notify": "",
+    "userID": "admin"
+}
